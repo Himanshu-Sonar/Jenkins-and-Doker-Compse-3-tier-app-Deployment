@@ -12,7 +12,7 @@ pipeline {
             'jenkins-and-doker-compse-3-tier-app-deployment'
 
         DEPLOY_ENV_FILE =
-            '/home/ubuntu/Jenkins-and-Doker-Compse-3-tier-app-Deployment/.env'
+            '/etc/taskflow/taskflow.env'
     }
 
     stages {
