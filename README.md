@@ -1,140 +1,78 @@
-# TaskFlow — Three-Tier Task Management Application
+# TaskFlow – Automated Three-Tier Deployment 🚀
 
-TaskFlow is a small full-stack application designed for learning and demonstrating a three-tier deployment with Docker Compose.
+An automated CI/CD deployment project using **Jenkins, Docker, Docker Compose, GitHub Webhooks, and AWS EC2**.
 
-## Architecture
+## 🏗️ Architecture
 
-```text
-User's Browser
-     |
-     v
-React + Vite frontend (NGINX) :80
-     |  /api/* and /admin/*
-     v
-Django REST API :8000
-     |
-     v
-MySQL 8.4 :3306 (persistent Docker volume)
-```
+**Developer → GitHub → Webhook → Jenkins → Docker Compose → AWS EC2**
 
-- **Presentation tier:** React dashboard, served by NGINX.
-- **Application tier:** Django REST Framework API.
-- **Data tier:** MySQL database. Task records persist in the `mysql_data` Docker volume.
+The application consists of:
 
-Only port 80 is published to the host. Django and MySQL are reachable only on the internal Docker network.
+- **Frontend:** React + Vite + NGINX
+- **Backend:** Django REST Framework
+- **Database:** MySQL 8.4
 
-## Features
+## 🛠️ Tech Stack
 
-- Create, list, edit, complete and delete tasks.
-- Search tasks and filter by status.
-- Priority and due-date fields.
-- REST API with Django admin.
-- Docker Compose orchestration for all three tiers.
-- MySQL persistent storage.
+- AWS EC2 (Ubuntu)
+- Jenkins CI/CD
+- Docker & Docker Compose
+- Git & GitHub
+- GitHub Webhooks
+- React, Django REST Framework, MySQL
+- Linux & Bash
 
-## Run locally with Docker Compose
+## ⚙️ CI/CD Pipeline
 
-Requirements: Docker Engine and Docker Compose plugin.
+The Jenkins pipeline automates five stages:
 
-1. Copy the environment template:
+1. Checkout source code from GitHub.
+2. Validate Docker Compose configuration.
+3. Build Docker images.
+4. Deploy the application using Docker Compose.
+5. Verify application and database health.
 
-   ```bash
-   cp .env.example .env
-   ```
+**Automatic Trigger:** GitHub Webhooks trigger Jenkins whenever code is pushed to the `main` branch.
 
-2. Edit `.env`. Replace both database passwords and the Django secret key with strong unique values. Keep `.env` private and never commit it to Git.
+## ✅ Project Results
 
-3. Build and start all services:
+- Successfully deployed the three-tier application on AWS EC2.
+- Automated Docker image building and application deployment.
+- Configured persistent MySQL storage using Docker volumes.
+- Implemented container health checks.
+- Successfully tested automatic webhook-triggered deployment.
+- Achieved a successful Jenkins pipeline execution in approximately 35 seconds.
 
-   ```bash
-   docker compose up -d --build
-   ```
-
-4. Check service status and logs:
-
-   ```bash
-   docker compose ps
-   docker compose logs -f django_app
-   ```
-
-5. Open the application:
-
-   - Frontend: `http://localhost`
-   - API list: `http://localhost/api/tasks/`
-   - API health/database check: `http://localhost/api/health/`
-   - Django admin: `http://localhost/admin/`
-
-The backend automatically applies database migrations at container startup.
-
-## Create a Django admin user
+## 🚀 Run Locally
 
 ```bash
-docker compose exec django_app python manage.py createsuperuser
+git clone https://github.com/Himanshu-Sonar/Jenkins-and-Doker-Compse-3-tier-app-Deployment.git
+
+cd Jenkins-and-Doker-Compse-3-tier-app-Deployment
+
+cp .env.example .env
+
+# Configure environment variables in .env
+
+docker compose up -d --build
 ```
 
-Then sign in at `/admin/`.
+Access the application at:
 
-## API endpoints
+`http://localhost`
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/tasks/` | List tasks |
-| POST | `/api/tasks/` | Create a task |
-| GET | `/api/tasks/{id}/` | Retrieve one task |
-| PUT/PATCH | `/api/tasks/{id}/` | Update a task |
-| DELETE | `/api/tasks/{id}/` | Delete a task |
-| GET | `/api/health/` | Check API and database connectivity |
+## 📄 Documentation
 
-Example create request:
+Complete project documentation, including architecture, implementation steps, Jenkinsfile, screenshots, testing, and troubleshooting:
 
-```bash
-curl -X POST http://localhost/api/tasks/ \
-  -H 'Content-Type: application/json' \
-  -d '{"title":"Deploy TaskFlow","description":"Deploy all three tiers","status":"pending","priority":"high","due_date":"2026-12-01"}'
-```
+[`TaskFlow Complete DevOps Documentation`](TaskFlow_Complete_DevOps_CI_CD_Project_Documentation.pdf)
 
-## Useful operations
+## 👨‍💻 Author
 
-```bash
-# View all containers
-docker compose ps
+**Himanshu Sonar**
 
-# Follow logs
-docker compose logs -f
+[GitHub Profile](https://github.com/Himanshu-Sonar)
 
-# Restart the application
-docker compose restart
+---
 
-# Stop containers (database data remains in the volume)
-docker compose down
-
-# Stop containers AND delete the database volume (permanent data loss)
-docker compose down -v
-```
-
-## Deploy on an Ubuntu EC2 instance
-
-1. Install Docker Engine and the Docker Compose plugin.
-2. Clone this repository and enter the project directory.
-3. Create `.env` from `.env.example` and set strong secrets.
-4. Allow inbound TCP port 80 in the EC2 security group. Do not expose ports 8000 or 3306 publicly.
-5. Run `docker compose up -d --build`.
-6. Visit `http://EC2_PUBLIC_IP` and test task creation, editing and deletion. Refresh the page to verify records are stored in MySQL.
-
-For a real production deployment, add HTTPS, authentication/authorization, backups, secret management and restricted admin access before exposing the service publicly.
-
-## Project structure
-
-```text
-taskflow-frontend/
-├── backend/
-│   ├── taskflow/             # Django project settings and URLs
-│   ├── tasks/                # Task model, serializer, API and migration
-│   ├── Dockerfile
-│   └── requirements.txt
-├── nginx/default.conf
-├── src/                      # React frontend
-├── .env.example
-├── Dockerfile                # Frontend image
-└── docker-compose.yml        # Frontend + Django + MySQL
-```
+*Built to demonstrate practical Cloud and DevOps engineering skills through automated CI/CD deployment.*
