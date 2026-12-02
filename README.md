@@ -1,49 +1,65 @@
 # TaskFlow – Automated Three-Tier Deployment 🚀
 
-An automated CI/CD deployment project using **Jenkins, Docker, Docker Compose, GitHub Webhooks, and AWS EC2**.
+An end-to-end Cloud & DevOps project demonstrating automated CI/CD deployment of a three-tier web application using **AWS EC2, Jenkins, Docker, Docker Compose, and GitHub Webhooks**.
 
 ## 🏗️ Architecture
 
-**Developer → GitHub → Webhook → Jenkins → Docker Compose → AWS EC2**
+**Developer → GitHub → GitHub Webhook → Jenkins → Docker Compose → AWS EC2**
 
-The application consists of:
+![TaskFlow Architecture](docs/architecture-diagram.png)
 
-- **Frontend:** React + Vite + NGINX
-- **Backend:** Django REST Framework
-- **Database:** MySQL 8.4
+## 💻 Application Architecture
+
+| Tier | Technology | Responsibility |
+|---|---|---|
+| Frontend | React + Vite + NGINX | User interface |
+| Backend | Django REST Framework | API and application logic |
+| Database | MySQL 8.4 | Persistent application data |
 
 ## 🛠️ Tech Stack
 
-- AWS EC2 (Ubuntu)
-- Jenkins CI/CD
-- Docker & Docker Compose
-- Git & GitHub
-- GitHub Webhooks
-- React, Django REST Framework, MySQL
-- Linux & Bash
+- **Cloud:** AWS EC2
+- **OS:** Ubuntu Linux
+- **CI/CD:** Jenkins
+- **Containerization:** Docker
+- **Container Management:** Docker Compose
+- **Version Control:** Git & GitHub
+- **Automation Trigger:** GitHub Webhooks
+- **Frontend:** React, Vite, NGINX
+- **Backend:** Django REST Framework, Python
+- **Database:** MySQL 8.4
+- **Scripting:** Bash
 
 ## ⚙️ CI/CD Pipeline
 
-The Jenkins pipeline automates five stages:
+GitHub Webhooks automatically trigger Jenkins whenever code is pushed to the `main` branch.
 
-1. Checkout source code from GitHub.
-2. Validate Docker Compose configuration.
-3. Build Docker images.
-4. Deploy the application using Docker Compose.
-5. Verify application and database health.
+The Jenkins pipeline contains five stages:
 
-**Automatic Trigger:** GitHub Webhooks trigger Jenkins whenever code is pushed to the `main` branch.
+1. **Checkout:** Retrieves the latest source code from GitHub.
+2. **Validate:** Validates the Docker Compose configuration.
+3. **Build:** Builds the frontend and backend Docker images.
+4. **Deploy:** Deploys the application using Docker Compose.
+5. **Verify:** Checks database and backend health and verifies frontend availability.
 
-## ✅ Project Results
+## 📸 Project Screenshots
 
-- Successfully deployed the three-tier application on AWS EC2.
-- Automated Docker image building and application deployment.
-- Configured persistent MySQL storage using Docker volumes.
-- Implemented container health checks.
-- Successfully tested automatic webhook-triggered deployment.
-- Achieved a successful Jenkins pipeline execution in approximately 35 seconds.
+Add your actual screenshots in the `docs/` directory.
+
+### Application Dashboard
+![TaskFlow Application](docs/taskflow-dashboard.png)
+
+### Jenkins CI/CD Pipeline
+![Jenkins Pipeline](docs/jenkins-pipeline.png)
 
 ## 🚀 Run Locally
+
+### Prerequisites
+- Docker
+- Docker Compose
+- Git
+
+### Installation
 
 ```bash
 git clone https://github.com/Himanshu-Sonar/Jenkins-and-Doker-Compse-3-tier-app-Deployment.git
@@ -51,21 +67,53 @@ git clone https://github.com/Himanshu-Sonar/Jenkins-and-Doker-Compse-3-tier-app-
 cd Jenkins-and-Doker-Compse-3-tier-app-Deployment
 
 cp .env.example .env
+```
 
-# Configure environment variables in .env
+Configure the required environment variables in `.env`, then run:
 
+```bash
 docker compose up -d --build
 ```
 
-Access the application at:
+Check running containers:
 
-`http://localhost`
+```bash
+docker compose ps
+```
+
+Access the application:
+
+**http://localhost**
+
+## 📁 Project Structure
+
+```text
+TaskFlow/
+├── backend/
+├── docker-compose.yml
+├── Jenkinsfile
+├── .env.example
+├── .gitignore
+├── package.json
+└── docs/
+    ├── architecture-diagram.png
+    ├── taskflow-dashboard.png
+    ├── jenkins-pipeline.png
+    └── TaskFlow_Complete_DevOps_CI_CD_Project_Documentation.pdf
+```
+
+## ✅ Project Results
+
+- Successfully deployed a three-tier application on AWS EC2.
+- Automated Docker image building and deployment through Jenkins.
+- Integrated GitHub Webhooks for automatic pipeline triggering.
+- Configured persistent MySQL storage using Docker volumes.
+- Implemented Docker container health checks.
+- Successfully executed all five Jenkins pipeline stages.
 
 ## 📄 Documentation
 
-Complete project documentation, including architecture, implementation steps, Jenkinsfile, screenshots, testing, and troubleshooting:
-
-[`TaskFlow Complete DevOps Documentation`](TaskFlow_Complete_DevOps_CI_CD_Project_Documentation.pdf)
+[View Complete Project Documentation](https://drive.google.com/file/d/1fTvMPvZ3qikYV3k_jdqhmixoe52TSzsC/view?usp=sharing)
 
 ## 👨‍💻 Author
 
